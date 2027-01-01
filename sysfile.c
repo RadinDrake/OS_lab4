@@ -470,6 +470,31 @@ sys_flock(void)
 int
 sys_fsstats(void)
 {
-  // Stub replaced in next commit.
-  return -1;
+  char *ust;
+  int reset;
+  struct fsstats kst;
+  struct proc *curproc = myproc();
+
+  if(argptr(0, &ust, sizeof(kst)) < 0 || argint(1, &reset) < 0)
+    return -1;
+  if(ust == 0)
+    return -1;
+
+  // Verify user pages are mapped and user-accessible before resetting counters.
+  if(uva2ka(curproc->pgdir, ust) == 0 ||
+     uva2ka(curproc->pgdir, ust + sizeof(kst) - 1) == 0)
+    return -1;
+
+  memset(&kst, 0, sizeof(kst));
+
+  // TODO (Prerequisite - Person 2 in bio.c & Person 1 in log.c):
+  // Once Person 2 implements fsstats_get() in bio.c (and Person 1 updates log
+  // counters in log.c), uncomment the line below and remove `(void)reset;`.
+  // fsstats_get(&kst, reset);
+  (void)reset;
+
+  if(copyout(curproc->pgdir, (uint)ust, &kst, sizeof(kst)) < 0)
+    return -1;
+
+  return 0;
 }
