@@ -15,6 +15,7 @@
 #include "sleeplock.h"
 #include "file.h"
 #include "fcntl.h"
+#include "fsstats.h"
 
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
@@ -440,5 +441,60 @@ sys_pipe(void)
   }
   fd[0] = fd0;
   fd[1] = fd1;
+  return 0;
+}
+
+// ============================================================
+// Part 1: pipepoll (Person 1)
+// ============================================================
+int
+sys_pipepoll(void)
+{
+  // TODO (Person 1): validate fd1/fd2 as readable pipes and call pipepoll().
+  return -1;
+}
+
+// ============================================================
+// Part 2: flock (Person 2)
+// ============================================================
+int
+sys_flock(void)
+{
+  // TODO (Person 2): validate regular file fd and LOCK_EX/LOCK_UN op, then call file flock helper.
+  return -1;
+}
+
+// ============================================================
+// Part 3: fsstats (Person 3)
+// ============================================================
+int
+sys_fsstats(void)
+{
+  char *ust;
+  int reset;
+  struct fsstats kst;
+  struct proc *curproc = myproc();
+
+  if(argptr(0, &ust, sizeof(kst)) < 0 || argint(1, &reset) < 0)
+    return -1;
+  if(ust == 0)
+    return -1;
+
+  // Verify user pages are mapped and user-accessible before resetting counters.
+  if(uva2ka(curproc->pgdir, ust) == 0 ||
+     uva2ka(curproc->pgdir, ust + sizeof(kst) - 1) == 0)
+    return -1;
+
+  memset(&kst, 0, sizeof(kst));
+
+  // TODO (Prerequisite - Person 2 in bio.c & Person 1 in log.c):
+  // Once Person 2 implements fsstats_get() in bio.c (and Person 1 updates log
+  // counters in log.c), uncomment the line below and remove `(void)reset;`.
+  // fsstats_get(&kst, reset);
+  (void)reset;
+
+  if(copyout(curproc->pgdir, (uint)ust, &kst, sizeof(kst)) < 0)
+    return -1;
+
   return 0;
 }
