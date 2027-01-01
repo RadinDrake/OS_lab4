@@ -1,6 +1,7 @@
 struct buf;
 struct context;
 struct file;
+struct fsstats;
 struct inode;
 struct pipe;
 struct proc;
@@ -15,6 +16,11 @@ void            binit(void);
 struct buf*     bread(uint, uint);
 void            brelse(struct buf*);
 void            bwrite(struct buf*);
+void            fsstats_get(struct fsstats*, int);
+void            fsstats_inc_log_data(void);
+void            fsstats_inc_log_head(void);
+void            fsstats_inc_home_data(void);
+void            ssd_trim(uint);
 
 // console.c
 void            consoleinit(void);

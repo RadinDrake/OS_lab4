@@ -168,6 +168,7 @@ mkfs: mkfs.c fs.h
 UPROGS=\
 	_cat\
 	_echo\
+	_flocktest\
 	_forktest\
 	_grep\
 	_init\
@@ -175,8 +176,10 @@ UPROGS=\
 	_ln\
 	_ls\
 	_mkdir\
+	_pipepolltest\
 	_rm\
 	_sh\
+	_ssdtest\
 	_stressfs\
 	_usertests\
 	_wc\

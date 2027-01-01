@@ -1,5 +1,6 @@
 struct stat;
 struct rtcdate;
+struct fsstats;
 
 // system calls
 int fork(void);
@@ -23,6 +24,9 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+int pipepoll(int, int);
+int flock(int, int);
+int fsstats(struct fsstats*, int);
 
 // ulib.c
 int stat(const char*, struct stat*);
