@@ -103,6 +103,9 @@ extern int sys_unlink(void);
 extern int sys_wait(void);
 extern int sys_write(void);
 extern int sys_uptime(void);
+extern int sys_pipepoll(void);
+extern int sys_flock(void);
+extern int sys_fsstats(void);
 
 static int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
@@ -126,6 +129,9 @@ static int (*syscalls[])(void) = {
 [SYS_link]    sys_link,
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
+[SYS_pipepoll] sys_pipepoll,
+[SYS_flock]   sys_flock,
+[SYS_fsstats] sys_fsstats,
 };
 
 void

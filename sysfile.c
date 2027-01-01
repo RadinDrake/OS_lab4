@@ -15,6 +15,7 @@
 #include "sleeplock.h"
 #include "file.h"
 #include "fcntl.h"
+#include "fsstats.h"
 
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
@@ -441,4 +442,34 @@ sys_pipe(void)
   fd[0] = fd0;
   fd[1] = fd1;
   return 0;
+}
+
+// ============================================================
+// Part 1: pipepoll (Person 1)
+// ============================================================
+int
+sys_pipepoll(void)
+{
+  // TODO (Person 1): validate fd1/fd2 as readable pipes and call pipepoll().
+  return -1;
+}
+
+// ============================================================
+// Part 2: flock (Person 2)
+// ============================================================
+int
+sys_flock(void)
+{
+  // TODO (Person 2): validate regular file fd and LOCK_EX/LOCK_UN op, then call file flock helper.
+  return -1;
+}
+
+// ============================================================
+// Part 3: fsstats (Person 3)
+// ============================================================
+int
+sys_fsstats(void)
+{
+  // Stub replaced in next commit.
+  return -1;
 }
