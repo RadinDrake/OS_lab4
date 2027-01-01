@@ -450,8 +450,15 @@ sys_pipe(void)
 int
 sys_pipepoll(void)
 {
-  // TODO (Person 1): validate fd1/fd2 as readable pipes and call pipepoll().
-  return -1;
+  struct file *f1, *f2;
+
+  if(argfd(0, 0, &f1) < 0 || argfd(1, 0, &f2) < 0)
+    return -1;
+  if(f1->type != FD_PIPE || f2->type != FD_PIPE)
+    return -1;
+  if(!f1->readable || !f2->readable)
+    return -1;
+  return pipepoll(f1->pipe, f2->pipe);
 }
 
 // ============================================================
